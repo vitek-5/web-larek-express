@@ -19,14 +19,15 @@ app.use(cors());
 
 mongoose.connect(DB_ADDRESS!);
 
+app.use(requestLogger);
+
 app.use('/product', productsRouter);
 app.use('/order', ordersRouter);
 
+app.use(errorLogger);
+
 app.use(errors());
 app.use(errorHandler);
-
-app.use(requestLogger);
-app.use(errorLogger);
 
 app.listen(PORT, () => {
   console.log(`Установлено соединение на порте ${PORT}`);
