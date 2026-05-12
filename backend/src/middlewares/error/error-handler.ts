@@ -3,12 +3,8 @@ import {
 } from 'express';
 import { CelebrateError } from 'celebrate';
 
-interface AppError extends Error {
-  statusCode?: number;
-}
-
 const errorHandler: ErrorRequestHandler = (
-  err: AppError,
+  err,
   _req: Request,
   res: Response,
   _next: NextFunction,

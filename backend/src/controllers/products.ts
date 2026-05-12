@@ -6,7 +6,10 @@ import InternalServerError from '../errors/500-internal-server';
 import ConflictError from '../errors/409-conflict';
 
 export const getProducts = (_req: Request, res: Response, next: NextFunction) => Product.find({})
-  .then((items) => res.status(200).send({ items }))
+  .then((items) => res.status(200).send({
+    total: items.length,
+    items,
+  }))
   .catch((err) => next(new InternalServerError(err.message)));
 
 export const createProduct = (req: Request, res: Response, next: NextFunction) => {
