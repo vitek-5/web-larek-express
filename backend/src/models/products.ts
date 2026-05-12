@@ -34,7 +34,7 @@ const productSchema = new mongoose.Schema<IProduct>({
   },
   image: {
     type: imageSchema,
-    required: true,
+    required: [true, 'Поле "image" должно быть заполнено!'],
   },
   category: {
     type: String,
