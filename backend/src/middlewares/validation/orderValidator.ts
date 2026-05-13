@@ -1,4 +1,5 @@
 import { celebrate, Joi, Segments } from 'celebrate';
+import mongoose from 'mongoose';
 
 const orderSchema = Joi.object({
   payment: Joi.string()
@@ -38,7 +39,12 @@ const orderSchema = Joi.object({
     }),
 
   items: Joi.array()
-    .items(Joi.string())
+    .items(Joi.string().custom((value, helpers) => {
+      if (!mongoose.Types.ObjectId.isValid(value)) {
+        return helpers.error('any.invalid');
+      }
+      return value;
+    }))
     .min(1)
     .required()
     .messages({
@@ -46,6 +52,7 @@ const orderSchema = Joi.object({
       'array.min': 'Массив items не может быть пустым',
       'array.includes': 'Каждый элемент items должен быть строкой (ID товара)',
       'any.required': 'Поле items обязательно',
+      'any.invalid': 'Некорректный формат ID товара',
     }),
 });
 

@@ -9,16 +9,19 @@ const errorHandler: ErrorRequestHandler = (
   res: Response,
   _next: NextFunction,
 ) => {
+  const resError = (code: number, message: string) => {
+    res.status(code).send({ message });
+  };
   if (err instanceof CelebrateError) {
     const message = Array.from(err.details.values()).map((e) => e.message).join(', ');
-    res.status(400).send({ message });
+    resError(400, message);
     return;
   }
   if (err.statusCode) {
-    res.status(err.statusCode).send({ message: err.message });
+    resError(err.statusCode, err.message);
     return;
   }
-  res.status(500).send({ message: 'Неизвестная ошибка' });
+  resError(500, 'Неизвестная ошибка');
 };
 
 export default errorHandler;
